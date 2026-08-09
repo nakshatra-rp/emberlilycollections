@@ -1,0 +1,692 @@
+/* ==========================================================================
+   EMBERLILY COLLECTIONS — stylesheet
+   --------------------------------------------------------------------------
+   Beginner notes:
+   - All colours & fonts live in :root as CSS variables. Change a value once
+     here and it updates the whole site.
+   - The site uses a signature "kara" motif (.kara-strip / .kara-thin) — a
+     flat stripe of colour bands that echoes the gold-and-maroon border
+     (kara) woven into the sarees themselves. It's used as section dividers
+     throughout instead of generic lines, so keep it if you can!
+   ========================================================================== */
+
+:root {
+  /* Palette — drawn from the kasavu (gold zari) and kavani (maroon) borders
+     seen in the product photos, on an unbleached-cotton cream. */
+  --cream: #F6F1E3;
+  --cream-deep: #EEE4CC;
+  --paper: #FFFDF8;
+  --ink: #2B2118;
+  --ink-soft: #6B5D4E;
+  --gold: #B0812C;
+  --gold-light: #D9B872;
+  --maroon: #7A1F2B;
+  --maroon-deep: #5E1620;
+  --olive: #545E39;
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Work Sans', sans-serif;
+
+  --radius: 3px;
+  --shadow-card: 0 12px 30px -18px rgba(43, 33, 24, 0.35);
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  font-weight: 600;
+  display: inline-block;
+  margin: 0 0 14px;
+}
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+
+/* --------------------------------------------------------------------
+   Signature motif: the "kara" (border) stripe.
+   A flat cross-section of a real saree kara — thin gold rule, a dotted
+   gold hairline, a solid maroon band, gold again. Used as dividers,
+   under the header, and to frame the hero image.
+   -------------------------------------------------------------------- */
+.kara-strip {
+  height: 34px;
+  width: 100%;
+  background:
+    repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 12px) top/100% 3px no-repeat,
+    linear-gradient(to bottom,
+      var(--gold) 0 5px,
+      var(--cream) 5px 9px,
+      var(--gold) 9px 12px,
+      var(--cream) 12px 17px,
+      var(--maroon) 17px 29px,
+      var(--cream) 29px 32px,
+      var(--gold) 32px 34px
+    );
+}
+
+.kara-thin {
+  height: 10px;
+  width: 100%;
+  background: linear-gradient(to bottom,
+    var(--gold) 0 3px,
+    var(--cream-deep) 3px 4px,
+    var(--maroon) 4px 8px,
+    var(--gold) 8px 10px
+  );
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-text .name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-text .tagline {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.main-nav a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  border-color: var(--gold);
+  color: var(--maroon);
+}
+
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.nav-cta {
+  display: none; /* shown only on mobile, inside the dropdown nav — see media query */
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--maroon);
+  color: var(--paper);
+  box-shadow: 0 10px 22px -12px rgba(122, 31, 43, 0.65);
+}
+.btn-primary:hover { background: var(--maroon-deep); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn-outline:hover { border-color: var(--maroon); color: var(--maroon); }
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--paper);
+}
+.btn-gold:hover { background: var(--gold-light); }
+
+.btn-sm { padding: 9px 16px; font-size: 0.8rem; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  margin: 5px 0;
+}
+
+/* ==========================================================================
+   Hero (home page)
+   ========================================================================== */
+.hero {
+  padding: 64px 0 56px;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  margin-bottom: 20px;
+}
+
+.hero .lede {
+  font-size: 1.08rem;
+  max-width: 46ch;
+  margin-bottom: 30px;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.hero-meta div {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.hero-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.hero-frame {
+  position: relative;
+  background: var(--paper);
+  padding: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-frame img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Section headings shared across pages
+   ========================================================================== */
+.section { padding: 68px 0; }
+.section-alt { background: var(--cream-deep); }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 38px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.section-head .desc {
+  max-width: 44ch;
+  margin: 10px 0 0;
+}
+
+/* ==========================================================================
+   Product grid / cards
+   ========================================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.card {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover { transform: translateY(-6px); }
+
+.card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--cream-deep);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card:hover .card-media img { transform: scale(1.06); }
+
+.card-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--maroon);
+  color: var(--paper);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+.card-tag.gold { background: var(--gold); }
+
+.card-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 1.18rem;
+  margin-bottom: 6px;
+}
+
+.card-body .desc {
+  font-size: 0.86rem;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.card-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #25D366;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 11px 16px;
+  border-radius: var(--radius);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.card-buy:hover { background: #1fb955; transform: translateY(-2px); }
+.card-buy svg { width: 16px; height: 16px; flex: none; }
+
+/* ==========================================================================
+   Onam feature banner (home page)
+   ========================================================================== */
+.onam-banner {
+  position: relative;
+  background: var(--maroon);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.onam-banner .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.onam-banner h2 {
+  color: var(--paper);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  margin-bottom: 16px;
+}
+
+.onam-banner .eyebrow { color: var(--gold-light); }
+.onam-banner p { color: #EADFCB; }
+
+.onam-banner .btn-gold { margin-top: 10px; }
+
+.onam-banner-media {
+  position: relative;
+}
+.onam-banner-media img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border: 6px solid rgba(246, 241, 227, 0.15);
+}
+
+/* ==========================================================================
+   Bulk / group-order callout
+   ========================================================================== */
+.bulk {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 44px;
+}
+
+.bulk h2 { font-size: 1.9rem; margin-bottom: 14px; }
+
+.bulk-points {
+  list-style: none;
+  margin: 18px 0 26px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.bulk-points li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.bulk-points li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  background: var(--gold);
+}
+
+.bulk-side {
+  background: var(--cream-deep);
+  padding: 26px;
+  text-align: center;
+}
+.bulk-side .big {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--maroon);
+  font-weight: 700;
+  line-height: 1;
+}
+.bulk-side .cap {
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 8px 0 20px;
+}
+
+/* ==========================================================================
+   About / why-us strip
+   ========================================================================== */
+.why {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.why-item { padding-right: 10px; }
+.why-item .num {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: block;
+}
+.why-item h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.why-item p { font-size: 0.92rem; }
+
+/* ==========================================================================
+   WhatsApp community strip
+   ========================================================================== */
+.community {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 56px 0;
+  text-align: center;
+}
+.community h2 { color: var(--paper); font-size: 2rem; margin-bottom: 14px; }
+.community p { color: #C9BDA9; max-width: 52ch; margin: 0 auto 26px; }
+
+/* ==========================================================================
+   Page hero banner (trendy.html / onam.html)
+   ========================================================================== */
+.page-hero {
+  padding: 56px 0 0;
+  text-align: center;
+}
+.page-hero h1 { font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 14px; }
+.page-hero p { max-width: 56ch; margin: 0 auto; }
+.page-hero-media {
+  margin-top: 34px;
+  height: 320px;
+  overflow: hidden;
+}
+.page-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background: var(--ink);
+  color: #D8CDB9;
+  padding-top: 54px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 44px;
+}
+
+.footer-brand .name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--paper);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.footer-brand p { color: #A99D89; font-size: 0.9rem; max-width: 32ch; }
+
+.footer-col h4 {
+  font-family: var(--font-body);
+  color: var(--gold-light);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer-col a { font-size: 0.9rem; color: #D8CDB9; transition: color 0.2s ease; }
+.footer-col a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(216, 205, 185, 0.15);
+  padding: 20px 0;
+  font-size: 0.8rem;
+  color: #8B806E;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-row { display: flex; gap: 14px; }
+.social-row a {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(216, 205, 185, 0.3);
+  border-radius: 50%;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.social-row a:hover { border-color: var(--gold); background: rgba(176, 129, 44, 0.15); }
+.social-row svg { width: 16px; height: 16px; }
+
+/* ==========================================================================
+   Floating WhatsApp button
+   ========================================================================== */
+.float-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px -8px rgba(0,0,0,0.4);
+  z-index: 60;
+  transition: transform 0.2s ease;
+}
+.float-whatsapp:hover { transform: scale(1.08); }
+.float-whatsapp svg { width: 28px; height: 28px; fill: #fff; }
+
+/* ==========================================================================
+   Scroll-reveal (progressive enhancement, see script.js)
+   ========================================================================== */
+/* Content is visible by default (never depends on JS to be readable).
+   JS only adds a subtle upward slide the first time an element scrolls
+   into view — see script.js. */
+.reveal { transform: translateY(0); transition: transform 0.6s ease; }
+.reveal:not(.in) { transform: translateY(14px); }
+.reveal.in { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero-frame img { height: 340px; }
+  .onam-banner .wrap { grid-template-columns: 1fr; padding-top: 46px; padding-bottom: 46px; }
+  .bulk { grid-template-columns: 1fr; padding: 30px; }
+  .why { grid-template-columns: 1fr; gap: 26px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+  .main-nav { position: fixed; top: 78px; left: 0; right: 0; background: var(--paper);
+    flex-direction: column; align-items: flex-start; padding: 20px 28px 26px; gap: 16px;
+    box-shadow: 0 16px 26px -18px rgba(0,0,0,0.3); transform: translateY(-140%);
+    transition: transform 0.25s ease; }
+  .main-nav.open { transform: translateY(0); }
+  .nav-toggle { display: block; }
+  /* CTA buttons move into the dropdown menu on mobile instead of the top bar */
+  .header-cta .btn { display: none; }
+  .nav-cta { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 4px; }
+  .nav-cta .btn { width: 100%; justify-content: center; }
+  .brand-text .tagline { display: none; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero-meta { gap: 20px; }
+  .brand-text .name { font-size: 1.12rem; }
+  .brand img { width: 38px; height: 38px; }
+}
